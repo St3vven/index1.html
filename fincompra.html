@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Finalizar Compra - Andujar Jewels</title>
+  <link rel="stylesheet" href="stilo.css" />
+  <style>
+    body { font-family: "Poppins", sans-serif; background:#f8f8f8; margin:0; }
+    header { display:flex; justify-content:space-between; align-items:center; background:#222; color:#fff; padding:14px 24px; position:fixed; top:0; width:100%; z-index:100; }
+    header .logo { display:flex; gap:10px; align-items:center; font-weight:700; }
+    header .logo img{ height:38px; }
+    main { max-width:760px; margin:100px auto 40px; background:#fff; padding:28px; border-radius:12px; box-shadow:0 6px 20px rgba(0,0,0,0.08); position:relative; }
+    h2 { text-align:center; margin-bottom:18px; color:#111; }
+    .grid { display:grid; grid-template-columns: 1fr; gap:12px; }
+    .row { display:flex; gap:12px; }
+    label { font-weight:600; font-size:13px; color:#333; display:block; margin-bottom:6px; }
+    input, select { width:100%; padding:10px 12px; border-radius:8px; border:1px solid #d1d1d1; font-size:14px; }
+    .card-box { background:#faf7f0; padding:14px; border-radius:10px; border:1px solid #f0e6c8; }
+    .summary { margin-top:12px; border-top:1px dashed #eee; padding-top:12px; }
+    .item { display:flex; justify-content:space-between; padding:6px 0; color:#444; }
+    .total { text-align:right; font-weight:800; color:#b88600; margin-top:8px; }
+    .btn { display:inline-block; background:#c5a200; color:#fff; padding:12px 16px; border-radius:10px; border:0; font-weight:700; cursor:pointer; transition:all .18s; }
+    .btn:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(197,162,0,0.15); }
+    .small { font-size:13px; color:#666; margin-top:8px; }
+    .nota { background:#fff5d9; padding:10px; border-radius:8px; border:1px solid #f1e1a6; color:#4a3b00; margin-bottom:12px; font-size:13px; }
+    .mensaje-exito { display:none; margin-top:16px; background:#eaf7ea; border:1px solid #cfe8cf; color:#136624; padding:12px; border-radius:8px; font-weight:700; text-align:center; }
+    .brillo { position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:9999; }
+    .particula { position:absolute; border-radius:50%; background: radial-gradient(circle,#ffd94d,#c5a200); opacity:.95; animation:caer linear forwards; }
+    @keyframes caer { from { transform:translateY(-10vh) scale(1); opacity:1 } to { transform:translateY(110vh) scale(.5); opacity:0 } }
+    @media(min-width:700px){ .grid { grid-template-columns: 1fr 360px; gap:20px } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="1759962266837-removebg-preview.png" alt="logo" >
+      <div>Andujar Jewels </div>
+    </div>
+    <nav><a href="pag.html" style="color:#fff;text-decoration:none">🏠 Volver a la tienda</a></nav>
+  </header>
+
+  <main>
+    <h2>Finalizar compra</h2>
+
+    <div class="grid">
+      <section>
+      
+
+        <form id="checkoutForm" autocomplete="off" novalidate>
+          <label for="fullname">Nombre completo</label>
+          <input id="fullname" name="fullname" type="text" placeholder="Juan Pérez" required>
+
+          <label for="address">Dirección</label>
+          <input id="address" name="address" type="text" placeholder="Calle, ciudad, país" required>
+
+          <div style="margin-top:8px;" class="card-box">
+            <label>Número de tarjeta</label>
+            <input id="cardNumber" inputmode="numeric" placeholder="1234 5678 9012 3456" maxlength="19" required>
+
+            <div class="row" style="margin-top:8px;">
+              <div style="flex:1">
+                <label>Fecha (MM/AA)</label>
+                <input id="cardExp" placeholder="MM/AA" maxlength="5" required>
+              </div>
+              <div style="width:120px">
+                <label>CVC</label>
+                <input id="cardCvc" inputmode="numeric" placeholder="123" maxlength="4" required>
+              </div>
+            </div>
+
+            <label style="margin-top:8px">Titular de la tarjeta</label>
+            <input id="cardHolder" placeholder="JUAN PEREZ" required>
+
+
+          <button type="submit" class="btn" style="margin-top:12px">Confirmar Compra 💎</button>
+        </form>
+
+        <div class="mensaje-exito" id="mensajeExito">✅ Pago  realizado. ¡Gracias por tu compra!</div>
+      </section>
+
+      <aside>
+        <div style="padding:12px; border-radius:10px; background:#fff; border:1px solid #eee;">
+          <h3 style="margin:0 0 8px 0">Resumen del pedido</h3>
+          <div id="resumen"></div>
+          <div class="total" id="total"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div class="brillo" id="brillo"></div>
+
+  <script>
+    const carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+    const resumenDiv = document.getElementById('resumen');
+    const totalDiv = document.getElementById('total');
+
+    function renderResumen() {
+      resumenDiv.innerHTML = '';
+      if (carrito.length === 0) {
+        resumenDiv.innerHTML = '<p>No hay artículos en el carrito.</p>';
+        totalDiv.textContent = '';
+        return;
+      }
+      let total = 0;
+      carrito.forEach(item => {
+        const line = document.createElement('div');
+        line.className = 'item';
+        line.innerHTML = `<span>${item.nombre} ×${item.cantidad || 1}</span><span>${(item.precio * (item.cantidad || 1)).toFixed(2)} RD$</span>`;
+        resumenDiv.appendChild(line);
+        total += item.precio * (item.cantidad || 1);
+      });
+      totalDiv.textContent = 'Total: ' + total.toFixed(2) + ' RD$';
+    }
+    renderResumen();
+
+    const cardNumberInput = document.getElementById('cardNumber');
+    cardNumberInput.addEventListener('input', e => {
+      let v = e.target.value.replace(/\D/g, '').slice(0,16);
+      v = v.match(/.{1,4}/g)?.join(' ') || v;
+      e.target.value = v;
+    });
+
+    const exp = document.getElementById('cardExp');
+    exp.addEventListener('input', e => {
+      let v = e.target.value.replace(/\D/g, '').slice(0,4);
+      if (v.length >= 3) v = v.slice(0,2) + '/' + v.slice(2);
+      e.target.value = v;
+    });
+
+    const cvc = document.getElementById('cardCvc');
+    cvc.addEventListener('input', e => {
+      e.target.value = e.target.value.replace(/\D/g,'').slice(0,4);
+    });
+
+    function luhnCheck(number) {
+      const digits = number.replace(/\D/g,'').split('').reverse().map(d => parseInt(d,10));
+      let sum = 0;
+      for (let i=0;i<digits.length;i++) {
+        let val = digits[i];
+        if (i % 2 === 1) {
+          val = val * 2;
+          if (val > 9) val -= 9;
+        }
+        sum += val;
+      }
+      return sum % 10 === 0;
+    }
+
+    const form = document.getElementById('checkoutForm');
+    const mensaje = document.getElementById('mensajeExito');
+    const brillo = document.getElementById('brillo');
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+
+      const fullname = document.getElementById('fullname').value.trim();
+      const address = document.getElementById('address').value.trim();
+      const cardNumRaw = cardNumberInput.value.replace(/\s/g,'');
+      const cardExp = document.getElementById('cardExp').value.trim();
+      const cardCvc = document.getElementById('cardCvc').value.trim();
+      const cardHolder = document.getElementById('cardHolder').value.trim();
+
+      if (!fullname || !address || !cardNumRaw || !cardExp || !cardCvc || !cardHolder) {
+        alert('Por favor completa todos los campos.');
+        return;
+      }
+
+      if (cardNumRaw.length < 12 || !luhnCheck(cardNumRaw)) {
+        alert('Número de tarjeta inválido (solo validación local).');
+        return;
+      }
+
+      const m = cardExp.split('/');
+      if (!m || m.length !== 2) { alert('Fecha inválida'); return; }
+      const mm = parseInt(m[0],10), yy = parseInt(m[1],10);
+      const now = new Date();
+      const currentYY = now.getFullYear() % 100;
+      const currentMM = now.getMonth() + 1;
+      if (yy < currentYY || (yy === currentYY && mm < currentMM)) {
+        alert('La tarjeta está vencida.');
+        return;
+      }
+
+      if (cardCvc.length < 3) { alert('CVC inválido'); return; }
+
+      mensaje.style.display = 'block';
+      lanzarBrillo();
+      localStorage.removeItem('carrito');
+      form.reset();
+
+      setTimeout(() => { brillo.innerHTML = ''; }, 3000);
+    });
+
+    function lanzarBrillo() {
+      for (let i=0;i<36;i++) {
+        const p = document.createElement('div');
+        p.className = 'particula';
+        const size = Math.random()*12 + 6;
+        p.style.width = p.style.height = size + 'px';
+        p.style.left = Math.random()*100 + 'vw';
+        p.style.top = (-Math.random()*10) + 'vh';
+        p.style.opacity = (Math.random()*0.6 + 0.4).toFixed(2);
+        p.style.animationDuration = (1.2 + Math.random()*1.4) + 's';
+        brillo.appendChild(p);
+        setTimeout(()=> p.remove(), 2600);
+      }
+    }
+  </script>
+</body>
+</html>

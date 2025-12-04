@@ -1,0 +1,317 @@
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f9f9f9;
+      color: #222;
+      overflow-x: hidden;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background-color: #111;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 22px;
+      font-weight: 600;
+      text-transform: uppercase;
+      transition: 0.3s;
+    }
+
+    .logo img {
+      height: 45px;
+      filter: drop-shadow(0 0 3px gold);
+      transition: transform 0.3s ease;
+    }
+
+    .logo:hover img {
+      transform: rotate(8deg) scale(1.1);
+    }
+
+    nav {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #f5f5f5;
+      font-size: 15px;
+      position: relative;
+      transition: color 0.3s;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      width: 0%;
+      height: 2px;
+      bottom: -4px;
+      left: 0;
+      background-color: gold;
+      transition: width 0.3s;
+    }
+
+    nav a:hover {
+      color: gold;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* ===== ICONO DE CARRITO ===== */
+    .cart {
+      position: relative;
+      cursor: pointer;
+      font-size: 20px;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -10px;
+      background: gold;
+      color: #111;
+      border-radius: 50%;
+      font-size: 12px;
+      width: 18px;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      transition: transform 0.3s;
+    }
+
+    .cart-count.bump {
+      transform: scale(1.4);
+    }
+
+    .menu-icon {
+      display: none;
+      font-size: 25px;
+      cursor: pointer;
+    }
+
+/* --- BANNER RESPONSIVO --- */
+.banner {
+  width: 100%;
+  height: 60vh; /* Altura adaptable al tamaño del dispositivo */
+  background-size: cover; /* La imagen cubre el área sin deformarse */
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Si usas <img> dentro del banner */
+.banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Hace que la imagen se ajuste sin distorsionarse */
+}
+
+/* Ajustes para pantallas pequeñas */
+@media (max-width: 768px) {
+  .banner {
+    height: 40vh;
+  }
+}
+
+@media (max-width: 480px) {
+  .banner {
+    height: 30vh;
+  }
+}
+    /* ===== PRODUCTOS ===== */
+    .contenedor {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      margin: 60px auto;
+      flex-wrap: wrap;
+      max-width: 1100px;
+      padding: 20px;
+    }
+
+    .caja {
+      background-color: white;
+      border-radius: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      width: 260px;
+      text-align: center;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      cursor: pointer;
+    }
+
+    .caja:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    .caja img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .caja:hover img {
+      transform: scale(1.05);
+      filter: brightness(1.1);
+    }
+
+    .caja p {
+      margin: 15px;
+      font-size: 15px;
+      color: #333;
+    }
+
+    /* ===== MODAL ===== */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 200;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      justify-content: center;
+      align-items: center;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      width: 320px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+      animation: scaleIn 0.3s ease;
+    }
+
+    @keyframes scaleIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-content h2 {
+      color: #111;
+      margin-bottom: 15px;
+    }
+
+    .modal-content button {
+      background-color: gold;
+      border: none;
+      color: #111;
+      padding: 10px 20px;
+      margin: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+
+    .modal-content button:hover {
+      background-color: #222;
+      color: gold;
+    }
+
+    /* ===== NOTIFICACIÓN ===== */
+    .notification {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: gold;
+      color: #111;
+      padding: 15px 25px;
+      border-radius: 10px;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.5s ease;
+      z-index: 300;
+    }
+
+    .notification.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background-color: #111;
+      color: #bbb;
+      text-align: center;
+      padding: 25px;
+      font-size: 14px;
+      margin-top: 60px;
+    }
+
+    footer a {
+      color: gold;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    /* ===== RESPONSIVO ===== */
+    @media (max-width: 768px) {
+      header {
+        padding: 15px 20px;
+      }
+
+      nav {
+        display: none;
+        flex-direction: column;
+        background-color: #111;
+        position: absolute;
+        top: 65px;
+        right: 0;
+        width: 200px;
+        padding: 15px;
+        border-top: 1px solid #333;
+      }
+
+      nav.active {
+        display: flex;
+      }
+
+      .menu-icon {
+        display: block;
+      }
+
+      .banner h1 {
+        font-size: 28px;
+      }
+
+      .banner p {
+        font-size: 14px;
+      }
+    }

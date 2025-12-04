@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sobre Nosotros - Andujar Jewels</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #fafafa;
+            color: #333;
+            text-align: center;
+        }
+
+        /* HEADER */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #222;
+            color: white;
+            padding: 15px 30px;
+            position: relative;
+        }
+
+        header .logo {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+            font-size: 14px;
+        }
+
+        .menu-icon {
+            display: none;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        /* CONTENIDO PRINCIPAL */
+        .contenedor {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .foto {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #ccc;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h2 {
+            color: #111;
+            margin-bottom: 15px;
+        }
+
+        p {
+            line-height: 1.6;
+            font-size: 16px;
+            text-align: justify;
+            margin-bottom: 15px;
+        }
+
+        footer {
+            background-color: #222;
+            color: white;
+            padding: 10px;
+            margin-top: 30px;
+            font-size: 14px;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+                flex-direction: column;
+                background-color: #222;
+                position: absolute;
+                top: 60px;
+                right: 0;
+                width: 200px;
+                padding: 10px;
+                border-radius: 0 0 10px 10px;
+            }
+
+            nav a {
+                padding: 10px;
+                border-bottom: 1px solid #444;
+            }
+
+            .menu-icon {
+                display: block;
+            }
+
+            nav.active {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">Andujar Jewels</div>
+        <span class="menu-icon" onclick="toggleMenu()">&#9776;</span>
+        <nav id="menu">
+            <a href="pag.html">Catálogo</a>
+            <a href="#">Estilo</a>
+            <a href="#">Carrito</a>
+            <a href="#">Pedidos</a>
+            <a href="sobre-nosotros.html">Sobre Nosotros</a>
+        </nav>
+    </header>
+
+    <div class="contenedor">
+        <img src="IMG-20250319-WA0048 (2).jpg" alt="Foto del fundador" class="foto" id="foto">
+
+        <h2>Sobre Nosotros</h2>
+
+        <p>
+            En <strong>Andujar Jewels</strong> nos apasiona el arte de la joyería. 
+            Desde nuestros inicios, nos hemos enfocado en crear piezas únicas que combinan elegancia, estilo y durabilidad.
+            Cada joya refleja la dedicación y el detalle que ponemos en nuestro trabajo.
+        </p>
+
+        <p>
+            Nuestra misión es ofrecer a cada cliente una experiencia única, en la que cada accesorio cuente una historia. 
+            Trabajamos con materiales de alta calidad y diseños modernos que se adaptan a cualquier ocasión.
+        </p>
+
+        <h2>Quién Soy</h2>
+
+        <p>
+            Mi nombre es <strong>Steven Andújar</strong>, fundador de Andujar Jewels. 
+            Soy un joven apasionado por la moda, el diseño y la creatividad. 
+            Mi objetivo es convertir esta marca en un símbolo de elegancia accesible, 
+            donde cada persona pueda sentirse especial con una joya que resalte su personalidad.
+        </p>
+    </div>
+
+    <footer>
+        &copy; 2025 Andujar Jewels | Todos los derechos reservados
+    </footer>
+
+    <script>
+        // Menú responsive
+        function toggleMenu() {
+            document.getElementById("menu").classList.toggle("active");
+        }
+
+        // Animación de aparición de la foto
+        window.addEventListener('scroll', function() {
+            let foto = document.getElementById('foto');
+            let position = foto.getBoundingClientRect().top;
+            let screenPosition = window.innerHeight / 1.2;
+
+            if (position < screenPosition) {
+                foto.classList.add('visible');
+            }
+        });
+    </script>
+</body>
+</html>
